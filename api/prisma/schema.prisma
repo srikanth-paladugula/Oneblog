@@ -1,0 +1,235 @@
+// Prisma schema — PostgreSQL-backed OneBlog
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// Authentication provider
+enum AuthProvider {
+  LOCAL
+  GOOGLE
+  MICROSOFT
+}
+
+/// User role
+enum Role {
+  USER
+  ADMIN
+}
+
+/// Status of a shared blog
+enum BlogShareStatus {
+  PENDING
+  ACCEPTED
+  DISMISSED
+}
+
+/// Registered user
+model User {
+  id                  String       @id @default(uuid())
+  email               String       @unique
+  passwordHash        String?                        // null for OAuth-only users
+  firstName           String
+  lastName            String       @default("")
+  emailVerified       Boolean      @default(false)
+  provider            AuthProvider @default(LOCAL)
+  providerId          String?                        // OAuth subject ID
+  role                Role         @default(USER)
+  failedLoginAttempts Int          @default(0)
+  lockedUntil         DateTime?
+  createdAt           DateTime     @default(now())
+  updatedAt           DateTime     @updatedAt
+
+  blogs              UserBlog[]
+  refreshTokens      RefreshToken[]
+  emailVerifications EmailVerification[]
+  bookmarks          Bookmark[]
+  readProgress       ReadProgress[]
+  settings           UserSetting[]
+  sentShares         BlogShare[] @relation("ShareSender")
+  receivedShares     BlogShare[] @relation("ShareReceiver")
+
+  @@index([provider, providerId])
+}
+
+/// Refresh token for JWT rotation
+model RefreshToken {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+/// Email verification code
+model EmailVerification {
+  id        String   @id @default(uuid())
+  userId    String
+  code      String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+/// A tracked blog / website
+model Blog {
+  id          String   @id @default(uuid())
+  url         String   @unique          // URL submitted by a user
+  feedUrl     String?                   // Discovered RSS / Atom feed URL
+  title       String   @default("")
+  description String   @default("")
+  faviconUrl  String?
+  feedType    String   @default("rss")  // "rss" | "html"
+  type        String   @default("blog") // "blog" | "paper"
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  lastFetched DateTime?
+
+  users UserBlog[]
+  posts Post[]
+  shares BlogShare[]
+
+  @@index([createdAt])
+}
+
+/// Join table: which users track which blogs (many-to-many)
+model UserBlog {
+  id          String   @id @default(uuid())
+  userId      String
+  blogId      String
+  customTitle String?                   // Per-user title override
+  createdAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  blog Blog @relation(fields: [blogId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, blogId])
+  @@index([userId])
+  @@index([blogId])
+}
+
+/// A single blog post / article
+model Post {
+  id          String   @id @default(uuid())
+  blogId      String
+  externalId  String?                   // GUID / link from feed for dedup
+  title       String
+  link        String
+  summary     String   @default("")
+  content     String   @default("")
+  author      String   @default("")
+  thumbnail   String?
+  tags        String   @default("[]")   // JSON-serialised string[]
+  publishedAt DateTime @default(now())
+  createdAt   DateTime @default(now())
+  aiSummary   String?                    // AI-generated summary (shared across users)
+
+  blog Blog @relation(fields: [blogId], references: [id], onDelete: Cascade)
+
+  bookmarkPosts BookmarkPost[]
+  readProgress  ReadProgress[]
+
+  @@unique([blogId, link])              // prevent dupes per blog
+  @@index([publishedAt])
+  @@index([blogId, publishedAt])
+}
+
+/// User-configurable settings (single-row table)
+model Setting {
+  id                   Int      @id @default(1)
+  postLimitDefault     Int      @default(20)
+  scrapeIntervalMinutes Int     @default(30)
+  modelProviders       String   @default("[]")     // JSON — ProviderInfo[]
+  updatedAt            DateTime @updatedAt
+}
+
+/// A named bookmark collection
+model Bookmark {
+  id        String   @id @default(uuid())
+  label     String
+  userId    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user  User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  posts BookmarkPost[]
+
+  @@unique([userId, label])
+  @@index([userId])
+}
+
+/// Join table: posts saved in bookmarks
+model BookmarkPost {
+  bookmarkId String
+  postId     String
+  createdAt  DateTime @default(now())
+
+  bookmark Bookmark @relation(fields: [bookmarkId], references: [id], onDelete: Cascade)
+  post     Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@id([bookmarkId, postId])
+  @@index([postId])
+}
+
+/// Per-user read progress on a post
+model ReadProgress {
+  id         String   @id @default(uuid())
+  userId     String
+  postId     String
+  percentage Int      @default(0)  // 0–100
+  isRead     Boolean  @default(false)
+  updatedAt  DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, postId])
+  @@index([userId])
+}
+
+/// Per-user settings (key-value store — e.g. summarization keys, prompts)
+model UserSetting {
+  id           String   @id @default(uuid())
+  userId       String
+  settingKey   String                   // e.g. "summarizationKey", "summarizationPrompt"
+  settingValue String                   // JSON string (encrypted for sensitive values)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, settingKey])
+  @@index([userId])
+}
+
+/// A shared blog between users
+model BlogShare {
+  id         String          @id @default(uuid())
+  senderId   String
+  receiverId String
+  blogId     String
+  message    String?
+  status     BlogShareStatus @default(PENDING)
+  createdAt  DateTime        @default(now())
+
+  sender   User @relation("ShareSender", fields: [senderId], references: [id], onDelete: Cascade)
+  receiver User @relation("ShareReceiver", fields: [receiverId], references: [id], onDelete: Cascade)
+  blog     Blog @relation(fields: [blogId], references: [id], onDelete: Cascade)
+
+  @@unique([senderId, receiverId, blogId])
+  @@index([receiverId, status])
+  @@index([senderId])
+}

@@ -1,0 +1,459 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Thin, low-contrast scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(128, 128, 128, 0.25) transparent;
+}
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.25);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 128, 0.4);
+}
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 214 20% 93%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 214 20% 93%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 214 20% 93%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 20% 88%;
+    --input: 214.3 20% 88%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 14%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 14%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 14%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 20% 18%;
+    --input: 217.2 20% 18%;
+    --ring: 224.3 76.3% 48%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ── Focus-visible: WCAG 2.4.7 visible focus indicator ── */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary rounded-sm;
+  }
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* ── Skip navigation link ── */
+  .skip-nav {
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-xl focus:text-sm focus:font-medium focus:shadow-lg;
+    @apply focus:bg-primary focus:text-primary-foreground;
+  }
+
+  /* Improved base typography for readability */
+  h1, h2, h3, h4, h5, h6 {
+    @apply tracking-tight;
+  }
+  p {
+    line-height: 1.7;
+  }
+}
+
+/* ── Glassmorphism utilities ────────────────────────── */
+@layer components {
+  .glass {
+    @apply bg-white/60 dark:bg-white/[0.04] backdrop-blur-xl border border-black/[0.06] dark:border-white/[0.08] rounded-2xl;
+  }
+  .glass-subtle {
+    @apply bg-white/40 dark:bg-white/[0.03] backdrop-blur-lg border border-black/[0.04] dark:border-white/[0.06] rounded-xl;
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 bg-clip-text text-transparent;
+  }
+  .glow-sm {
+    box-shadow: 0 0 20px -5px rgba(99, 102, 241, 0.15);
+  }
+  .dark .glow-sm {
+    box-shadow: 0 0 20px -5px rgba(99, 102, 241, 0.25);
+  }
+}
+
+/* ── Sidebar frosted glass styles ──────────────────── */
+.sidebar-glass {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-right: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow:
+    4px 0 24px -4px rgba(0, 0, 0, 0.04),
+    1px 0 2px rgba(0, 0, 0, 0.02);
+}
+.dark .sidebar-glass {
+  background: rgba(15, 23, 42, 0.65);
+  border-right-color: rgba(255, 255, 255, 0.08);
+  box-shadow:
+    4px 0 24px -4px rgba(0, 0, 0, 0.2),
+    1px 0 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Gradient header band inside sidebar */
+.sidebar-header-gradient {
+  position: relative;
+}
+.sidebar-header-gradient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(168, 85, 247, 0.06) 50%, rgba(236, 72, 153, 0.04) 100%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+.dark .sidebar-header-gradient::before {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.12) 0%, rgba(168, 85, 247, 0.08) 50%, rgba(236, 72, 153, 0.05) 100%);
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+/* Active nav item left accent bar */
+.sidebar-nav-active {
+  position: relative;
+}
+.sidebar-nav-active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 25%;
+  bottom: 25%;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(180deg, hsl(var(--primary)), hsl(var(--primary) / 0.6));
+}
+
+/* Hover lift on nav items */
+.sidebar-nav-item:hover {
+  transform: translateX(2px);
+}
+.sidebar-nav-item:active {
+  transform: translateX(0);
+}
+
+/* ── Gradient background orbs (applied via Layout) ── */
+.bg-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.10;
+  pointer-events: none;
+}
+.dark .bg-orb {
+  opacity: 0.15;
+}
+.bg-orb-1 {
+  width: 600px;
+  height: 600px;
+  top: -200px;
+  right: -100px;
+  background: linear-gradient(135deg, #6366f1, #ec4899);
+}
+.bg-orb-2 {
+  width: 500px;
+  height: 500px;
+  bottom: -150px;
+  left: -100px;
+  background: linear-gradient(135deg, #3b82f6, #06b6d4);
+}
+
+/* Digest expand/collapse items */
+.prose details {
+  @apply glass-subtle mb-3;
+}
+.prose details summary {
+  @apply cursor-pointer px-4 py-2.5 text-sm hover:bg-accent/50 list-none font-medium;
+}
+.prose details summary::-webkit-details-marker {
+  display: none;
+}
+.prose details summary::before {
+  content: "▶ ";
+  @apply text-xs text-muted-foreground mr-1.5;
+}
+.prose details[open] summary::before {
+  content: "▼ ";
+}
+.prose details > p,
+.prose details > a {
+  @apply px-4 pb-3 text-sm text-muted-foreground leading-relaxed;
+}
+
+/* Improve prose content readability */
+.prose {
+  --tw-prose-body: hsl(var(--foreground) / 0.85);
+  --tw-prose-headings: hsl(var(--foreground));
+}
+.prose p {
+  @apply leading-[1.8] mb-4;
+}
+.prose h1, .prose h2, .prose h3 {
+  @apply mt-8 mb-4;
+}
+.prose li {
+  @apply leading-[1.75];
+}
+.prose blockquote {
+  @apply border-l-2 border-primary/30 pl-4 italic text-muted-foreground;
+}
+.prose code {
+  @apply rounded-md bg-black/[0.04] dark:bg-white/[0.08] px-1.5 py-0.5 text-[0.85em] font-medium;
+}
+
+/* ── macOS Sublime-style code window ──────────────── */
+.prose .code-window {
+  @apply rounded-xl overflow-hidden my-6;
+  background-color: #282a36;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow:
+    0 4px 24px -2px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+.code-window-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  background: linear-gradient(180deg, #3c3f51 0%, #2f3241 100%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+  user-select: none;
+}
+/* Traffic-light dots */
+.code-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.code-dot-red {
+  background: #ff5f57;
+  box-shadow: inset 0 -1px 2px rgba(0, 0, 0, 0.15);
+}
+.code-dot-yellow {
+  background: #febc2e;
+  box-shadow: inset 0 -1px 2px rgba(0, 0, 0, 0.15);
+}
+.code-dot-green {
+  background: #28c840;
+  box-shadow: inset 0 -1px 2px rgba(0, 0, 0, 0.15);
+}
+/* Language label (centred in title bar) */
+.code-window-lang {
+  flex: 1;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.45);
+  text-transform: lowercase;
+  letter-spacing: 0.05em;
+}
+/* Copy button */
+.code-copy-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.4);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+.code-copy-btn:hover {
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.08);
+}
+.code-copy-btn:active {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Code block inside window — no border/radius since window wraps it */
+.prose .code-window pre {
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background-color: #282a36 !important;
+  color: #f8f8f2 !important;
+  padding: 16px 20px 20px !important;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Standalone <pre> (not yet wrapped — fallback) */
+.prose pre:not(.code-window pre) {
+  @apply rounded-xl overflow-x-auto p-4;
+  background-color: #282a36 !important;
+  color: #f8f8f2 !important;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.25);
+  max-height: none !important;
+  height: auto !important;
+  overflow: auto !important;
+  white-space: pre;
+  word-wrap: normal;
+}
+
+.prose pre code {
+  @apply bg-transparent p-0 rounded-none text-[0.85em];
+  color: inherit !important;
+  background: none !important;
+  white-space: pre;
+  word-wrap: normal;
+  display: block;
+  font-family: "SF Mono", "Fira Code", "JetBrains Mono", "Cascadia Code", "Consolas", monospace;
+}
+/* Reset source-site CSS-module wrappers that lose meaning outside their origin */
+.prose [class*="CodeBlock"],
+.prose [class*="codeBlock"],
+.prose [class*="code-block"] {
+  all: unset;
+  display: block;
+}
+.prose img {
+  @apply rounded-xl shadow-sm;
+  max-width: 100% !important;
+  height: auto !important;
+}
+/* Hide broken images gracefully */
+.prose img[alt]::after {
+  content: attr(alt);
+  display: block;
+  font-size: 0.75rem;
+  color: hsl(var(--muted-foreground));
+}
+.prose a {
+  @apply font-medium no-underline hover:underline decoration-primary/40 underline-offset-2;
+}
+
+/* ── Syntax highlighting (Sublime Monokai / Dracula) ── */
+/* Covers highlight.js (hljs-*), Prism (token *), and Rouge/Pygments classes */
+.prose pre .hljs-keyword,
+.prose pre .token.keyword,
+.prose pre .k, .prose pre .kd, .prose pre .kn {
+  color: #ff79c6;
+}
+.prose pre .hljs-string,
+.prose pre .token.string,
+.prose pre .s, .prose pre .s1, .prose pre .s2 {
+  color: #f1fa8c;
+}
+.prose pre .hljs-number,
+.prose pre .token.number,
+.prose pre .mi, .prose pre .mf {
+  color: #bd93f9;
+}
+.prose pre .hljs-comment,
+.prose pre .token.comment,
+.prose pre .c, .prose pre .c1, .prose pre .cm {
+  color: #6272a4;
+  font-style: italic;
+}
+.prose pre .hljs-function,
+.prose pre .token.function,
+.prose pre .nf {
+  color: #50fa7b;
+}
+.prose pre .hljs-title,
+.prose pre .token.class-name,
+.prose pre .nc {
+  color: #8be9fd;
+  font-style: italic;
+}
+.prose pre .hljs-attr,
+.prose pre .token.property,
+.prose pre .na {
+  color: #50fa7b;
+}
+.prose pre .hljs-built_in,
+.prose pre .token.builtin {
+  color: #8be9fd;
+}
+.prose pre .hljs-params,
+.prose pre .token.parameter {
+  color: #ffb86c;
+}
+.prose pre .hljs-literal,
+.prose pre .token.boolean,
+.prose pre .kc {
+  color: #bd93f9;
+}
+.prose pre .hljs-type,
+.prose pre .token.type,
+.prose pre .kt {
+  color: #8be9fd;
+  font-style: italic;
+}
+.prose pre .hljs-tag,
+.prose pre .token.tag {
+  color: #ff79c6;
+}
+.prose pre .hljs-name,
+.prose pre .token.tag .token.punctuation {
+  color: #ff79c6;
+}
+.prose pre .hljs-selector-class,
+.prose pre .token.selector {
+  color: #50fa7b;
+}
+.prose pre .hljs-punctuation,
+.prose pre .token.punctuation,
+.prose pre .p {
+  color: #f8f8f2;
+}
+.prose pre .hljs-operator,
+.prose pre .token.operator,
+.prose pre .o {
+  color: #ff79c6;
+}

@@ -1,0 +1,13 @@
+node_modules
+dist
+.env
+.env.*
+*.log
+.git
+
+# Tests & test config
+vitest.config.ts
+src/test/
+src/lib/__tests__/
+**/*.test.*
+**/*.spec.*

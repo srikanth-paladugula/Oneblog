@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" width="280" height="64">
+  <defs>
+    <!-- Favicon gradients -->
+    <clipPath id="c">
+      <circle cx="32" cy="32" r="30" />
+    </clipPath>
+    <linearGradient id="g1" x1="0.3" y1="0" x2="0.7" y2="1">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+    <linearGradient id="g2" x1="1" y1="0.3" x2="0" y2="0.7">
+      <stop offset="0%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+    <linearGradient id="g3" x1="0.7" y1="1" x2="0.3" y2="0">
+      <stop offset="0%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#ec4899" />
+    </linearGradient>
+    <linearGradient id="g4" x1="0" y1="0.7" x2="1" y2="0.3">
+      <stop offset="0%" stop-color="#06b6d4" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+    <!-- Text gradient: blue → indigo → purple (matches site) -->
+    <linearGradient id="textGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="50%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+  </defs>
+
+  <!-- ── Favicon icon ── -->
+  <g clip-path="url(#c)">
+    <path d="M32,32 L32,2 A30,30 0 0,1 62,32 Z" fill="url(#g1)" />
+    <path d="M32,32 L62,32 A30,30 0 0,1 32,62 Z" fill="url(#g2)" />
+    <path d="M32,32 L32,62 A30,30 0 0,1 2,32 Z" fill="url(#g3)" />
+    <path d="M32,32 L2,32 A30,30 0 0,1 32,2 Z" fill="url(#g4)" />
+    <path d="M32,32 Q38,20 32,2" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+    <path d="M32,32 Q44,38 62,32" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+    <path d="M32,32 Q26,44 32,62" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+    <path d="M32,32 Q20,26 2,32" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+  </g>
+  <circle cx="32" cy="32" r="30" fill="none" stroke="white" stroke-width="1.5" opacity="0.2" />
+
+  <!-- ── "OneBlog" text ── -->
+  <text x="74" y="44" font-family="'Playfair Display', Georgia, serif" font-weight="600" font-size="32" letter-spacing="-0.5" fill="url(#textGrad)">OneBlog</text>
+</svg>

@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 660" role="img" aria-label="OneBlog System and Azure Cloud Architecture">
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eff6ff"/>
+    </linearGradient>
+    <filter id="sShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="1160" height="660" rx="16" fill="url(#archBg)"/>
+
+  <!-- Title -->
+  <text x="580" y="38" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="20" font-weight="700" fill="#0f172a">OneBlog System &amp; Azure Cloud Architecture</text>
+  <text x="580" y="60" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" fill="#64748b">Containerized two-tier web architecture with Managed Identity, Key Vault, Entra ID PostgreSQL, and OpenTelemetry</text>
+
+  <!-- Client Layer -->
+  <g filter="url(#sShadow)">
+    <rect x="30" y="210" width="160" height="170" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.6"/>
+    <rect x="30" y="210" width="160" height="6" rx="3" fill="#2563eb"/>
+    <text x="110" y="242" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Client Browser</text>
+    <text x="110" y="266" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" fill="#475569">Desktop / Mobile</text>
+    <text x="110" y="294" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" fill="#2563eb">HTTPS (443)</text>
+    <text x="110" y="316" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#64748b">HttpOnly JWT Cookies</text>
+    <text x="110" y="336" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#64748b">SSE Import Stream</text>
+    <text x="110" y="356" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#64748b">DOMPurify Reader</text>
+  </g>
+
+  <line x1="194" y1="295" x2="238" y2="295" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrBlue)"/>
+
+  <!-- Azure Resource Group Boundary -->
+  <rect x="246" y="84" width="664" height="546" rx="16" fill="#ffffff" fill-opacity="0.55" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="266" y="108" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#1d4ed8">Azure Resource Group (rg-&lt;env&gt;) — Managed via Bicep</text>
+
+  <!-- Container Apps Environment Box -->
+  <rect x="266" y="124" width="624" height="264" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="284" y="146" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#1e40af">Azure Container Apps Environment (&lt;env&gt;-cae)</text>
+
+  <!-- UI Container App -->
+  <g filter="url(#sShadow)">
+    <rect x="284" y="164" width="230" height="204" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="284" y="164" width="230" height="6" rx="3" fill="#0ea5e9"/>
+    <text x="300" y="192" font-family="Segoe UI, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">UI Container App</text>
+    <text x="300" y="210" font-family="Consolas, monospace" font-size="10.5" fill="#0284c7">&lt;env&gt;-ui (port 80)</text>
+    <text x="300" y="236" font-family="Segoe UI, sans-serif" font-size="11" fill="#475569">• React 19 + Vite 6 SPA</text>
+    <text x="300" y="255" font-family="Segoe UI, sans-serif" font-size="11" fill="#475569">• TailwindCSS + Radix UI</text>
+    <text x="300" y="274" font-family="Segoe UI, sans-serif" font-size="11" fill="#475569">• TanStack Query v5</text>
+    <text x="300" y="293" font-family="Segoe UI, sans-serif" font-size="11" fill="#475569">• Nginx reverse proxy:</text>
+    <text x="308" y="310" font-family="Consolas, monospace" font-size="10" fill="#64748b">/api/* -&gt; ${API_URL}</text>
+    <text x="300" y="336" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#64748b">0.25 vCPU / 0.5 GiB • 0-2 replicas</text>
+  </g>
+
+  <line x1="518" y1="266" x2="564" y2="266" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrBlue)"/>
+  <text x="541" y="256" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" font-weight="600" fill="#2563eb">HTTP</text>
+
+  <!-- API Container App -->
+  <g filter="url(#sShadow)">
+    <rect x="572" y="164" width="300" height="204" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="572" y="164" width="300" height="6" rx="3" fill="#4f46e5"/>
+    <text x="588" y="192" font-family="Segoe UI, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">API Container App</text>
+    <text x="588" y="210" font-family="Consolas, monospace" font-size="10.5" fill="#4338ca">&lt;env&gt;-api (port 3001)</text>
+    <text x="588" y="234" font-family="Segoe UI, sans-serif" font-size="11" fill="#475569">• Fastify 5 + Zod + OpenAPI (/docs)</text>
+    <text x="588" y="253" font-family="Segoe UI, sans-serif" font-size="11" fill="#475569">• Clean layers: API -&gt; App -&gt; Domain -&gt; Infra</text>
+    <text x="588" y="272" font-family="Segoe UI, sans-serif" font-size="11" fill="#475569">• Prisma 6 ORM + Argon2 + AES-256-GCM</text>
+    <text x="588" y="291" font-family="Segoe UI, sans-serif" font-size="11" fill="#475569">• Background Scheduler (RSS/llms.txt/HTML)</text>
+    <text x="588" y="310" font-family="Segoe UI, sans-serif" font-size="11" fill="#475569">• OpenTelemetry + Pino + Correlation IDs</text>
+    <text x="588" y="336" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#64748b">0.5 vCPU / 1 GiB • 1-2 replicas</text>
+  </g>
+
+  <!-- Data & Platform Services Row inside Azure RG -->
+  <!-- Managed Identity -->
+  <g filter="url(#sShadow)">
+    <rect x="266" y="424" width="144" height="184" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="266" y="424" width="144" height="6" rx="3" fill="#0d9488"/>
+    <text x="278" y="452" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Managed Identity</text>
+    <text x="278" y="470" font-family="Consolas, monospace" font-size="10" fill="#0f766e">&lt;env&gt;-identity</text>
+    <text x="278" y="496" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#475569">• AcrPull (ACR)</text>
+    <text x="278" y="516" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#475569">• Key Vault</text>
+    <text x="286" y="531" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#475569">  Secrets User</text>
+    <text x="278" y="553" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#475569">• PostgreSQL</text>
+    <text x="286" y="568" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#475569">  Entra Admin</text>
+  </g>
+
+  <!-- ACR -->
+  <g filter="url(#sShadow)">
+    <rect x="424" y="424" width="140" height="84" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="424" y="424" width="140" height="5" rx="2" fill="#0284c7"/>
+    <text x="436" y="450" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#0f172a">Container Registry</text>
+    <text x="436" y="468" font-family="Consolas, monospace" font-size="10" fill="#0369a1">&lt;env&gt;acr (Basic)</text>
+    <text x="436" y="488" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#475569">Cloud image builds</text>
+  </g>
+
+  <!-- Key Vault -->
+  <g filter="url(#sShadow)">
+    <rect x="424" y="524" width="140" height="84" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="424" y="524" width="140" height="5" rx="2" fill="#d97706"/>
+    <text x="436" y="550" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#0f172a">Key Vault</text>
+    <text x="436" y="568" font-family="Consolas, monospace" font-size="10" fill="#b45309">&lt;env&gt;-kv (RBAC)</text>
+    <text x="436" y="588" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#475569">JWT, AES, OAuth keys</text>
+  </g>
+
+  <!-- PostgreSQL -->
+  <g filter="url(#sShadow)">
+    <rect x="578" y="424" width="154" height="184" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="578" y="424" width="154" height="6" rx="3" fill="#2563eb"/>
+    <text x="590" y="452" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">PostgreSQL 16</text>
+    <text x="590" y="470" font-family="Consolas, monospace" font-size="10" fill="#1d4ed8">&lt;env&gt;-pg</text>
+    <text x="590" y="496" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#475569">• Flexible Server</text>
+    <text x="590" y="516" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#475569">• Standard_B1ms</text>
+    <text x="590" y="536" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#475569">• Entra ID Token Auth</text>
+    <text x="590" y="556" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#475569">  (45-min refresh)</text>
+    <text x="590" y="578" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#475569">• 32 GB • 7d backup</text>
+  </g>
+
+  <!-- App Insights + Log Analytics -->
+  <g filter="url(#sShadow)">
+    <rect x="746" y="424" width="144" height="184" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="746" y="424" width="144" height="6" rx="3" fill="#7c3aed"/>
+    <text x="758" y="452" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Observability</text>
+    <text x="758" y="470" font-family="Consolas, monospace" font-size="10" fill="#6d28d9">&lt;env&gt;-ai</text>
+    <text x="758" y="496" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#475569">• App Insights</text>
+    <text x="758" y="516" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#475569">• Log Analytics</text>
+    <text x="758" y="531" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#475569">  (30-day retention)</text>
+    <text x="758" y="554" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#475569">• Traces, metrics &amp;</text>
+    <text x="758" y="569" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#475569">  structured logs</text>
+  </g>
+
+  <!-- Vertical Connectors from API to Azure Services -->
+  <line x1="655" y1="368" x2="655" y2="418" stroke="#2563eb" stroke-width="2" marker-end="url(#arrBlue)"/>
+  <line x1="818" y1="368" x2="818" y2="418" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+  <line x1="600" y1="368" x2="500" y2="520" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrSlate)"/>
+
+  <!-- External Services Column (Right) -->
+  <text x="932" y="108" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#475569">External Integrations</text>
+
+  <g filter="url(#sShadow)">
+    <rect x="932" y="124" width="198" height="104" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="948" y="150" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Target Blogs &amp; Feeds</text>
+    <text x="948" y="172" font-family="Segoe UI, sans-serif" font-size="11" fill="#475569">• RSS / Atom XML feeds</text>
+    <text x="948" y="191" font-family="Segoe UI, sans-serif" font-size="11" fill="#475569">• llms.txt / HTML pages</text>
+    <text x="948" y="210" font-family="Segoe UI, sans-serif" font-size="11" fill="#475569">• arXiv feeds &amp; robots.txt</text>
+  </g>
+
+  <g filter="url(#sShadow)">
+    <rect x="932" y="248" width="198" height="114" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="948" y="274" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">LLM Providers (BYOK)</text>
+    <text x="948" y="296" font-family="Segoe UI, sans-serif" font-size="11" fill="#475569">• OpenAI &amp; Google Gemini</text>
+    <text x="948" y="315" font-family="Segoe UI, sans-serif" font-size="11" fill="#475569">• Anthropic &amp; Groq</text>
+    <text x="948" y="334" font-family="Segoe UI, sans-serif" font-size="11" fill="#475569">• Azure AI Foundry</text>
+  </g>
+
+  <g filter="url(#sShadow)">
+    <rect x="932" y="382" width="198" height="106" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="948" y="408" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Identity &amp; Email</text>
+    <text x="948" y="430" font-family="Segoe UI, sans-serif" font-size="11" fill="#475569">• Google OAuth 2.0</text>
+    <text x="948" y="449" font-family="Segoe UI, sans-serif" font-size="11" fill="#475569">• Microsoft Entra ID</text>
+    <text x="948" y="468" font-family="Segoe UI, sans-serif" font-size="11" fill="#475569">• Resend (6-digit codes)</text>
+  </g>
+
+  <!-- API to External Arrows -->
+  <line x1="872" y1="215" x2="926" y2="180" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+  <line x1="872" y1="275" x2="926" y2="300" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+  <line x1="872" y1="335" x2="926" y2="425" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrSlate)"/>
+</svg>
